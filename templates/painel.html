@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+<div class="card border-dark mb-3">
+  <div class="card-header bg-dark text-white fw-bold">Resumo do Caixa Diário</div>
+  <div class="card-body p-2">
+    <div class="d-flex justify-content-between"><span>Total Recebido:</span><strong>R$ {{ "%.2f"|format(total) }}</strong></div>
+    <div class="d-flex justify-content-between"><span>Comissão Barbeiro (50%):</span><strong class="text-success">R$ {{ "%.2f"|format(comissao) }}</strong></div>
+  </div>
+</div>
+<h2 class="h6 fw-bold mb-2">Fila de Atendimentos</h2>
+{% for a in fila %}
+<div class="card border-dark mb-2">
+  <div class="card-body p-2">
+    <div class="d-flex justify-content-between align-items-center">
+      <strong>{{ a.horario }} — {{ a.cliente }}</strong>
+      {% if a.status == "CONCLUIDO" %}
+      <span class="badge bg-success">✓ CONCLUÍDO</span>
+      {% else %}
+      <span class="badge bg-warning text-dark border border-dark">⏳ AGENDADO</span>
+      {% endif %}
+    </div>
+    <small class="text-muted">{{ a.servico }} • R$ {{ "%.2f"|format(a.valor) }} ({{ a.pagamento }})</small>
+    {% if a.status == "AGENDADO" %}
+    <form method="POST" action="{{ url_for('concluir', ag_id=a.id) }}" class="d-flex gap-2 mt-2">
+      <select name="pagamento" class="form-select">
+        <option value="PIX">PIX</option>
+        <option value="DINHEIRO">DINHEIRO</option>
+        <option value="CARTAO">CARTÃO</option>
+      </select>
+      <button class="btn btn-success btn-touch px-3">✓ Concluir</button>
+    </form>
+    {% endif %}
+  </div>
+</div>
+{% endfor %}
+{% endblock %}

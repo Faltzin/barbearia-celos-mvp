@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+<h1 class="h5 fw-bold mb-3">Acesso Restrito — Equipe</h1>
+<form method="POST">
+  <div class="mb-3">
+    <label for="usuario" class="form-label fw-bold">Usuário</label>
+    <input id="usuario" name="usuario" class="form-control" autocomplete="username" required>
+  </div>
+  <div class="mb-3">
+    <label for="senha" class="form-label fw-bold">Senha</label>
+    <input id="senha" name="senha" type="password" class="form-control" placeholder="••••••••" autocomplete="current-password" required>
+  </div>
+  <button type="submit" class="btn btn-dark w-100 btn-touch">Entrar no Painel</button>
+  <a href="/" class="btn btn-outline-secondary w-100 btn-touch mt-2">← Voltar</a>
+</form>
+{% endblock %}

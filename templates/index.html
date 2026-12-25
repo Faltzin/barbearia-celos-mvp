@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+<h1 class="h5 fw-bold mb-3">Agende seu horário</h1>
+<form method="POST">
+  <div class="mb-3">
+    <label for="servico" class="form-label fw-bold">1. Serviço</label>
+    <input id="servico" class="form-control" value="Corte Masculino — R$ 35,00 (30 min)" readonly>
+  </div>
+  <div class="mb-3">
+    <label for="horario" class="form-label fw-bold">2. Horário Disponível</label>
+    <select id="horario" name="horario" class="form-select" required>
+      {% for h in livres %}
+      <option value="{{ h }}">{{ h }} — Livre</option>
+      {% else %}
+      <option disabled>Sem horários livres hoje</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="mb-3">
+    <label for="nome" class="form-label fw-bold">3. Nome Completo *</label>
+    <input id="nome" name="nome" type="text" class="form-control" placeholder="Ex: Carlos Mendes" required>
+  </div>
+  <div class="mb-3">
+    <label for="whatsapp" class="form-label fw-bold">4. WhatsApp (com DDD) *</label>
+    <input id="whatsapp" name="whatsapp" type="tel" class="form-control" placeholder="(41) 99999-0000" required>
+  </div>
+  <button type="submit" class="btn btn-primary w-100 btn-touch">✓ Confirmar Agendamento</button>
+</form>
+{% endblock %}
