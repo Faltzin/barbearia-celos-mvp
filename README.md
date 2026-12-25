@@ -1,27 +1,35 @@
-# ✂️ Barbearia Celos — MVP de Agendamento e Controle de Caixa
+# ✂️ Barbearia Celos: agendamento e controle de caixa
 
-Sistema web responsivo (**mobile-first**) desenvolvido como Projeto de Extensão / Experiência Prática do curso de **Análise e Desenvolvimento de Sistemas (ADS)** da **Cruzeiro do Sul Virtual**, em parceria com a **Barbearia Celos** (Tatuquara, Curitiba – PR).
+Sistema web, pensado para o celular, em que o cliente marca horário e a equipe acompanha a fila e o caixa do dia.
 
-## 🎯 Objetivo e Alinhamento ao ODS 8
-Eliminar conflitos de horário, ociosidade de cadeiras e falhas no fechamento financeiro manual (caderno/WhatsApp), contribuindo diretamente para a **Meta 8.3 do ODS 8** (*Trabalho Decente e Crescimento Econômico*).
+Projeto de extensão do curso de Análise e Desenvolvimento de Sistemas (Cruzeiro do Sul Virtual), em parceria com a Barbearia Celos, no Tatuquara, Curitiba (PR). Ligado à meta 8.3 do ODS 8.
 
-## 🛠️ Stack Tecnológica e Arquitetura
-* **Arquitetura:** Monolítica em 3 Camadas (Apresentação, Regras de Negócio e Persistência)
-* **Linguagem / Runtime:** Python 3.12
-* **Backend / Templates:** Flask 3.0 + Jinja2
-* **Frontend / Acessibilidade:** HTML5 + Bootstrap 5.3 (WCAG, áreas de toque ≥ 44×44 px, contraste ≥ 4,5:1)
-* **ORM / Banco de Dados:** SQLAlchemy 2.0 + PostgreSQL 16
-* **Segurança:** Hashing PBKDF2-HMAC-SHA256 (`werkzeug.security`) e controles contra OWASP Top 10
+**Demonstração:** https://barbearia-celos-mvp.onrender.com
 
-## 📁 Estrutura Planejada do Projeto
-```text
-barbearia-celos-mvp/
-├── app.py                 # Rotas Flask, autenticação e regras de negócio
-├── models.py              # Entidades SQLAlchemy (clientes, barbeiros, agendamentos, lancamentos_caixa)
-├── templates/             # Telas HTML responsivas (Jinja2 + Bootstrap 5.3)
-├── requirements.txt       # Dependências fixadas do ambiente Python
-├── .env.example           # Modelo de variáveis de ambiente (DATABASE_URL, SECRET_KEY)
-└── README.md              # Documentação técnica do MVP
+## O que já funciona
 
+- Agendamento pelo cliente, só com horários livres
+- Login da equipe
+- Fila de atendimentos, com conclusão e forma de pagamento
+- Total do dia e comissão do barbeiro (50%)
+- Rota `/health` para monitoramento
 
-Link em produção: [https://barbearia-celos-mvp.onrender.com](https://barbearia-celos-mvp.onrender.com)
+## Tecnologias
+
+Python, Flask, Jinja2, Bootstrap 5.3 e Gunicorn.
+
+## Como rodar
+
+```bash
+git clone https://github.com/Faltzin/barbearia-celos-mvp.git
+cd barbearia-celos-mvp
+pip install -r requirements.txt
+python app.py
+```
+
+Abra http://localhost:5000 no navegador.
+
+## Próximos passos
+
+- Salvar os dados em PostgreSQL com SQLAlchemy (hoje ficam na memória e somem ao reiniciar)
+- Separar as telas em `templates/`
