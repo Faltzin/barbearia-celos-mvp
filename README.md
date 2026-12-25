@@ -1,5 +1,7 @@
 # ✂️ Barbearia Celos: agendamento e controle de caixa
 
+[![Testes](https://github.com/Faltzin/barbearia-celos-mvp/actions/workflows/testes.yml/badge.svg?branch=main)](https://github.com/Faltzin/barbearia-celos-mvp/actions/workflows/testes.yml)
+
 Sistema web, pensado para o celular, em que o cliente marca horário e a equipe acompanha a fila e o caixa do dia.
 
 Projeto de extensão do curso de Análise e Desenvolvimento de Sistemas (Cruzeiro do Sul Virtual), em parceria com a Barbearia Celos, no Tatuquara, Curitiba (PR). Ligado à meta 8.3 do ODS 8.
