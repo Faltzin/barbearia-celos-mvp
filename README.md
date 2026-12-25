@@ -6,6 +6,13 @@ Projeto de extensão do curso de Análise e Desenvolvimento de Sistemas (Cruzeir
 
 **Demonstração:** https://barbearia-celos-mvp.onrender.com
 
+<p>
+  <img src="docs/agendamento.png" alt="Tela em que o cliente escolhe o horário" width="260">
+  <img src="docs/painel.png" alt="Painel da equipe com o caixa do dia e a fila, com dados fictícios" width="260">
+</p>
+
+Os nomes nas imagens são fictícios.
+
 ## O que já funciona
 
 - Agendamento pelo cliente, só com horários livres
@@ -28,6 +35,15 @@ python app.py
 ```
 
 Abra http://localhost:5000 no navegador.
+
+## Testes
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+Cobrem agendamento, horário ocupado, login, painel, conclusão e segurança.
 
 ## Variáveis de ambiente
 
@@ -54,4 +70,3 @@ No Render, crie as duas em **Environment**, no painel do serviço.
 ## Próximos passos
 
 - Salvar os dados em PostgreSQL com SQLAlchemy (hoje ficam na memória e somem ao reiniciar)
-- Separar as telas em `templates/`
