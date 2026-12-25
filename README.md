@@ -29,6 +29,28 @@ python app.py
 
 Abra http://localhost:5000 no navegador.
 
+## Variáveis de ambiente
+
+| Variável | Para que serve | Sem ela |
+|---|---|---|
+| `ADMIN_PASSWORD` | Senha da equipe para entrar no painel | O login da equipe fica desativado |
+| `SECRET_KEY` | Assina as sessões de quem entrou | O app gera uma chave temporária, e as sessões caem quando ele reinicia |
+
+O arquivo [`.env.example`](.env.example) mostra os nomes e como gerar a chave. O app lê as variáveis do sistema, não do arquivo. Para testar no computador:
+
+```powershell
+# PowerShell
+$env:ADMIN_PASSWORD = "uma-senha-de-teste"
+python app.py
+```
+
+```bash
+# Linux ou macOS
+ADMIN_PASSWORD="uma-senha-de-teste" python app.py
+```
+
+No Render, crie as duas em **Environment**, no painel do serviço.
+
 ## Próximos passos
 
 - Salvar os dados em PostgreSQL com SQLAlchemy (hoje ficam na memória e somem ao reiniciar)

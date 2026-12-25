@@ -1,18 +1,24 @@
 import os
+import secrets
 from datetime import datetime
 from flask import Flask, render_template_string, request, redirect, url_for, session, flash
+from markupsafe import escape
 from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
-app.secret_key = os.environ.get("SECRET_KEY", "barbearia-celos-mvp-2026-chave-segura")
+# Sem SECRET_KEY, usa uma chave temporária: as sessões caem quando o servidor reinicia
+app.secret_key = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
 
-# Usuários iniciais com hash PBKDF2-HMAC-SHA256 (sem senhas em texto limpo)
-USUARIOS = {
-    "marcelo": {
+# A senha da equipe vem do ambiente. Sem ADMIN_PASSWORD, ninguém entra no painel
+USUARIOS = {}
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD")
+if ADMIN_PASSWORD:
+    USUARIOS["marcelo"] = {
         "nome": "Marcelo Silva",
-        "senha_hash": generate_password_hash("celos2026", method="pbkdf2:sha256"),
+        "senha_hash": generate_password_hash(ADMIN_PASSWORD, method="pbkdf2:sha256"),
     }
-}
+
+FORMAS_PAGAMENTO = ("PIX", "DINHEIRO", "CARTAO")
 
 AGENDAMENTOS = [
     {"id": 1, "horario": "13:30", "cliente": "Rafael Souza", "whatsapp": "(41) 99999-0002", "servico": "Corte Masculino", "valor": 35.0, "pagamento": "PIX", "status": "CONCLUIDO"},
@@ -131,11 +137,11 @@ def login():
     <form method="POST">
       <div class="mb-3">
         <label for="usuario" class="form-label fw-bold">Usuário</label>
-        <input id="usuario" name="usuario" class="form-control" value="marcelo" required>
+        <input id="usuario" name="usuario" class="form-control" autocomplete="username" required>
       </div>
       <div class="mb-3">
         <label for="senha" class="form-label fw-bold">Senha</label>
-        <input id="senha" name="senha" type="password" class="form-control" placeholder="••••••••" required>
+        <input id="senha" name="senha" type="password" class="form-control" placeholder="••••••••" autocomplete="current-password" required>
       </div>
       <button type="submit" class="btn btn-dark w-100 btn-touch">Entrar no Painel</button>
       <a href="/" class="btn btn-outline-secondary w-100 btn-touch mt-2">← Voltar</a>
@@ -168,10 +174,10 @@ def painel():
         <div class="card border-dark mb-2">
           <div class="card-body p-2">
             <div class="d-flex justify-content-between align-items-center">
-              <strong>{a['horario']} — {a['cliente']}</strong>
+              <strong>{a['horario']} — {escape(a['cliente'])}</strong>
               {badge}
             </div>
-            <small class="text-muted">{a['servico']} • R$ {a['valor']:.2f} ({a['pagamento']})</small>
+            <small class="text-muted">{a['servico']} • R$ {a['valor']:.2f} ({escape(a['pagamento'])})</small>
             {acao}
           </div>
         </div>"""
@@ -193,6 +199,9 @@ def concluir(ag_id):
     if not session.get("usuario"):
         return redirect(url_for("login"))
     pgto = request.form.get("pagamento", "PIX")
+    if pgto not in FORMAS_PAGAMENTO:
+        flash("⚠ Forma de pagamento inválida.", "warning")
+        return redirect(url_for("painel"))
     for a in AGENDAMENTOS:
         if a["id"] == ag_id:
             a["status"] = "CONCLUIDO"
